@@ -10,8 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      # Adres backendu (HTTPS). Opcjonalnie ustaw w Settings → Secrets and variables → Actions → Variables.
-      WINKWINK_API_BASE_URL: ${{ vars.WINKWINK_API_BASE_URL || 'https://api.winkwink.example' }}
+      # Adres backendu (HTTPS), np. https://winkwink-backend.onrender.com — ustaw w GitHub: Settings → Secrets and variables → Actions → Variables
+      # (nazwa WINKWINK_API_BASE_URL). Puste = adres z android/winkwink-server.properties; brak obu = APK bez serwera (aplikacja pokaże czytelny błąd).
+      WINKWINK_API_BASE_URL: ${{ vars.WINKWINK_API_BASE_URL }}
 
     steps:
       - name: Checkout
